@@ -18,6 +18,12 @@ test('no dash at the ends', () => {
   assert.equal(slug('  !Hi!  '), 'hi');
 });
 
+test('keeps letters of other scripts', () => {
+  assert.equal(slug('Müller Straße'), 'müller-straße');
+  assert.equal(slug('Café au lait'), 'café-au-lait');
+  assert.equal(slug('Привет мир'), 'привет-мир');
+});
+
 test('empty text gives an empty slug', () => {
   assert.equal(slug(''), '');
 });
