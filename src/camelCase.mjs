@@ -1,6 +1,7 @@
-const capitalize = (word) => word.charAt(0).toUpperCase() + word.slice(1);
+const capitalize = (word) => word.replace(/^./u, (first) => first.toUpperCase());
 
 export const camelCase = (text) =>
-  (text.toLowerCase().match(/[\p{L}\p{Nd}]+/gu) ?? [])
+  (text.match(/[\p{L}\p{Nd}]+/gu) ?? [])
+    .map((word) => word.toLowerCase())
     .map((word, index) => (index === 0 ? word : capitalize(word)))
     .join('');
