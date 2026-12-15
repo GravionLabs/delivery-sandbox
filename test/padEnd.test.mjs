@@ -58,3 +58,15 @@ test('throws a RangeError for a fill of two emoji', () => {
 test('throws a RangeError for a fill that is not one character even when no padding is needed', () => {
   assert.throws(() => padEnd('abcd', 2, '..'), RangeError);
 });
+
+test('throws a RangeError for a regional-indicator fill whose repeats merge into one character', () => {
+  assert.throws(() => padEnd('a', 3, '\u{1F1E9}'), RangeError);
+});
+
+test('throws a RangeError for a regional-indicator fill that merges with a regional-indicator text', () => {
+  assert.throws(() => padEnd('\u{1F1E9}', 3, '\u{1F1EA}'), RangeError);
+});
+
+test('throws a RangeError for a combining-mark fill that joins the text', () => {
+  assert.throws(() => padEnd('a', 3, '́'), RangeError);
+});

@@ -8,5 +8,13 @@ export const padEnd = (text, width, fill = ' ') => {
     throw new RangeError('fill must be exactly one character');
   }
   const missing = width - graphemes(text).length;
-  return missing > 0 ? text + fill.repeat(missing) : text;
+  if (missing <= 0) {
+    return text;
+  }
+  const padded = text + fill.repeat(missing);
+  // Each fill must stay its own character: a fill that merges with the text or with its repeats gives fewer characters than `width`.
+  if (graphemes(padded).length !== width) {
+    throw new RangeError('fill must stay one separate character');
+  }
+  return padded;
 };
