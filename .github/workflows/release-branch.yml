@@ -1,0 +1,22 @@
+# Pushes to a release branch, handled by the reusable workflow release-branch.yml of GravionLabs/ci: closes the issues
+# merged into the branch (a `Closes #n` only closes on the default branch) and keeps the release PR
+# release/next -> main open and current. The Needs sync is off: the sandbox is not in the project.
+# Tokens: the GitHub App GravionLabs CI (CI_APP_ID + CI_APP_PRIVATE_KEY); without them the workflow fails.
+name: Release branch
+
+on:
+  push:
+    branches: ["release/**"]
+
+permissions: {}
+
+jobs:
+  release-branch:
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    uses: GravionLabs/ci/.github/workflows/release-branch.yml@v1
+    secrets:
+      CI_APP_ID: ${{ secrets.CI_APP_ID }}
+      CI_APP_PRIVATE_KEY: ${{ secrets.CI_APP_PRIVATE_KEY }}
