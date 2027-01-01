@@ -3,7 +3,8 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, release/next]
+    # partition checks a merge train on a branch of its own.
+    branches: [main, release/next, 'partition/train/**']
 
 permissions:
   contents: read
@@ -17,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 26
       - run: npm test
       - run: node .github/contract.mjs
 
